@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 @Schema(description = "Модель данных комментария")
-public class Comment {
+public class CommentDto {
     @Schema(description = "id автора комментария")
     private Integer author;
 

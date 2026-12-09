@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 @Schema(description = "Краткая модель данных объявления")
-public class Ad {
+public class AdDto {
     @Schema(description = "id автора объявления")
     private Integer author;
 

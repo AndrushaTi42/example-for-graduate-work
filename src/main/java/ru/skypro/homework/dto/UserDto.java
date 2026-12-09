@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 @Schema(description = "Модель данных пользователя")
-public class User {
+public class UserDto {
     @Schema(description = "id пользователя")
     private Integer id;
 

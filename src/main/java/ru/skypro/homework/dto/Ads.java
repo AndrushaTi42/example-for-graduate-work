@@ -2,6 +2,7 @@ package ru.skypro.homework.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+
 import java.util.List;
 
 @Data
@@ -11,5 +12,5 @@ public class Ads {
     private Integer count;
 
     @Schema(description = "список объявлений")
-    private List<Ad> results;
+    private List<AdDto> results;
 }

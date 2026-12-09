@@ -5,6 +5,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import ru.skypro.homework.dto.Register;
 import ru.skypro.homework.dto.UpdateUser;
+import ru.skypro.homework.dto.UserDto;
 import ru.skypro.homework.model.User;
 
 @Mapper(componentModel = "spring")
@@ -12,11 +13,11 @@ public interface UserMapper {
 
     @Mapping(target = "email", source = "username")
     @Mapping(target = "image", source = "imagePath")
-    ru.skypro.homework.dto.User toDto(User user);
+    UserDto toDto(User user);
 
     @Mapping(target = "username", source = "email")
     @Mapping(target = "imagePath", source = "image")
-    User toEntity(ru.skypro.homework.dto.User dto);
+    User toEntity(UserDto dto);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "regDate", ignore = true)

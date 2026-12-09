@@ -3,7 +3,7 @@ package ru.skypro.homework.mapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
-import ru.skypro.homework.dto.Ad;
+import ru.skypro.homework.dto.AdDto;
 import ru.skypro.homework.dto.CreateOrUpdateAd;
 import ru.skypro.homework.dto.ExtendedAd;
 
@@ -12,7 +12,7 @@ public interface AdMapper {
 
     @Mapping(target = "author", source = "author.id")
     @Mapping(target = "image", source = "imagePath")
-    Ad toDto(ru.skypro.homework.model.Ad ad);
+    AdDto toDto(ru.skypro.homework.model.Ad ad);
 
     @Mapping(target = "authorFirstName", source = "author.firstName")
     @Mapping(target = "authorLastName", source = "author.lastName")
