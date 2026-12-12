@@ -6,6 +6,8 @@ import ru.skypro.homework.dto.Ads;
 import ru.skypro.homework.dto.CreateOrUpdateAd;
 import ru.skypro.homework.dto.ExtendedAd;
 
+import java.io.IOException;
+
 public interface AdService {
     Ads getAllAds();
 
@@ -18,4 +20,6 @@ public interface AdService {
     AdDto updateAd(Integer id, CreateOrUpdateAd createOrUpdateAd, String username);
 
     Ads getAdsMe(String username);
+
+    void updateAdImage(Integer id, MultipartFile image, String username) throws IOException;
 }

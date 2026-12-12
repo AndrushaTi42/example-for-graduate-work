@@ -1,6 +1,7 @@
 package ru.skypro.homework.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import ru.skypro.homework.dto.*;
@@ -17,6 +18,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CommentServiceImpl implements CommentService {
@@ -42,9 +44,15 @@ public class CommentServiceImpl implements CommentService {
     @Override
     public CommentDto addComment(Integer adId, CreateOrUpdateComment createComment, String username) {
         Ad ad = adRepository.findById(adId)
-                .orElseThrow(() -> new RuntimeException("Ad not found"));
+                .orElseThrow(() -> {
+                    log.error("Не найдено объявлений по идентификатору {} ", adId);
+                   return new RuntimeException("Ad not found");
+                });
         User author = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> {
+                    log.error("Пользователь с логином {} не найден", username);
+                    return new RuntimeException("User not found");
+                });
 
         Comment comment = commentMapper.toEntity(createComment);
         comment.setAd(ad);
@@ -58,12 +66,19 @@ public class CommentServiceImpl implements CommentService {
     @Override
     public void deleteComment(Integer adId, Integer commentId, String username) {
         Comment comment = commentRepository.findById(commentId)
-                .orElseThrow(() -> new RuntimeException("Comment not found"));
+                .orElseThrow(() -> {
+                    log.error("Комментарий с id {} не найден",commentId);
+                    return new RuntimeException("Comment not found");
+                });
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> {
+                    log.error("Пользователь с логином {} не найден", username);
+                    return new RuntimeException("User not found");
+                });
 
 
         if (!comment.getAuthor().getId().equals(user.getId()) && user.getRole() != Role.ADMIN) {
+            log.warn("Пользователь {} попытался удалить чужой комментарий {}", username, commentId);
             throw new AccessDeniedException("Вы не можете удалить чужой комментарий");
         }
 
@@ -73,12 +88,19 @@ public class CommentServiceImpl implements CommentService {
     @Override
     public CommentDto updateComment(Integer adId, Integer commentId, CreateOrUpdateComment updateComment, String username) {
         Comment comment = commentRepository.findById(commentId)
-                .orElseThrow(() -> new RuntimeException("Comment not found"));
+                .orElseThrow(() -> {
+                    log.error("Комментарий с id {} не найден",commentId);
+                    return new RuntimeException("Comment not found");
+                });
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> {
+                    log.error("Пользователь с логином {} не найден", username);
+                    return new RuntimeException("User not found");
+                });
 
 
         if (!comment.getAuthor().getId().equals(user.getId()) && user.getRole() != Role.ADMIN) {
+            log.warn("Пользователь {} попытался редактировать чужой комментарий {}", username, commentId);
             throw new AccessDeniedException("Вы не можете редактировать чужой комментарий");
         }
 

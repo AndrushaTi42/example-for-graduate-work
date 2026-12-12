@@ -3,6 +3,7 @@ package ru.skypro.homework.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -11,8 +12,10 @@ import org.springframework.web.multipart.MultipartFile;
 import ru.skypro.homework.dto.*;
 import ru.skypro.homework.service.AdService;
 
+import java.io.IOException;
 import java.security.Principal;
 
+@Slf4j
 @RestController
 @RequestMapping("/ads")
 @CrossOrigin(value = "http://localhost:3000")
@@ -65,8 +68,10 @@ public class AdsController {
     }
 
     @PatchMapping(value = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @Operation(summary = "Обновление картинки объявления")
-    public ResponseEntity<byte[]> updateImage(@PathVariable("id") Integer id, @RequestParam("image") MultipartFile image) {
-        return ResponseEntity.ok(new byte[0]); // Реализуется на 4 этапе
+    public ResponseEntity<Void> updateImage(@PathVariable("id") Integer id,
+                                            @RequestParam("image") MultipartFile image,
+                                            Principal principal) throws IOException {
+        adService.updateAdImage(id, image, principal.getName());
+        return ResponseEntity.ok().build();
     }
 }

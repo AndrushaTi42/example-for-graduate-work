@@ -1,11 +1,13 @@
 package ru.skypro.homework.model;
 
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import ru.skypro.homework.dto.Role;
 import javax.persistence.*;
 import java.time.LocalDateTime;
 
-@Data
+@Getter
+@Setter
 @Entity
 @Table(name = "users")
 public class User {

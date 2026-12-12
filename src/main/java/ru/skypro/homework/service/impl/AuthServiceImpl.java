@@ -1,6 +1,7 @@
 package ru.skypro.homework.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import ru.skypro.homework.dto.Register;
@@ -11,6 +12,7 @@ import ru.skypro.homework.service.AuthService;
 
 import java.time.LocalDateTime;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
@@ -20,14 +22,23 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public boolean login(String userName, String password) {
-        return userRepository.findByUsername(userName)
+        boolean isSuccess = userRepository.findByUsername(userName)
                 .map(user -> encoder.matches(password, user.getPassword()))
                 .orElse(false);
+
+        if (isSuccess) {
+            log.info("Успешный вход пользователя: {}", userName);
+        } else {
+            log.warn("Неудачная попытка входа для пользователя: {}", userName);
+        }
+        return isSuccess;
     }
 
     @Override
     public boolean register(Register register) {
         if (userRepository.findByUsername(register.getUsername()).isPresent()) {
+            log.warn("При регистрации пользователь попытался указать занятое имя пользователя {}",
+                    register.getUsername());
             return false;
         }
 
@@ -43,6 +54,7 @@ public class AuthServiceImpl implements AuthService {
         user.setRegDate(LocalDateTime.now());
 
         userRepository.save(user);
+        log.info("Пользователь {} зарегистрирован", user.getUsername());
         return true;
     }
 }
