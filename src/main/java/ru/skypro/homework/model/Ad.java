@@ -6,6 +6,7 @@ import lombok.Setter;
 import javax.persistence.*;
 import java.util.List;
 
+/** Сущность объявления. */
 @Getter
 @Setter
 @Entity

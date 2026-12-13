@@ -12,6 +12,8 @@ import ru.skypro.homework.service.CommentService;
 
 import java.security.Principal;
 
+
+/** Контроллер для управления комментариями. */
 @RestController
 @RequestMapping("/ads")
 @CrossOrigin(value = "http://localhost:3000")

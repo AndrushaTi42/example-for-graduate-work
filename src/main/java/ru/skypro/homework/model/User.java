@@ -6,6 +6,7 @@ import ru.skypro.homework.dto.Role;
 import javax.persistence.*;
 import java.time.LocalDateTime;
 
+/** Сущность пользователя. */
 @Getter
 @Setter
 @Entity

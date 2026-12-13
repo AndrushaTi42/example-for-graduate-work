@@ -10,6 +10,7 @@ import ru.skypro.homework.service.ImageService;
 
 import java.io.IOException;
 
+/** Контроллер для управления изображениями. */
 @RestController
 @RequestMapping("/images")
 @CrossOrigin(value = "http://localhost:3000")

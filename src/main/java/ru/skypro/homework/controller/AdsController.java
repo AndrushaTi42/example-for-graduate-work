@@ -15,6 +15,7 @@ import ru.skypro.homework.service.AdService;
 import java.io.IOException;
 import java.security.Principal;
 
+/** Контроллер для управления объявлениями. */
 @Slf4j
 @RestController
 @RequestMapping("/ads")

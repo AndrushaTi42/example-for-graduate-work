@@ -16,6 +16,7 @@ import ru.skypro.homework.service.UserService;
 import java.io.IOException;
 import java.security.Principal;
 
+/** Контроллер для управления пользователями. */
 @RestController
 @RequestMapping("/users")
 @CrossOrigin(value = "http://localhost:3000")
